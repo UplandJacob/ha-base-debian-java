@@ -37,8 +37,6 @@ ENV YQ_VERSION="v4.55.1"
 RUN case "$(dpkg --print-architecture)" in \
         amd64) YQ_ARCH=amd64 ;; \
         arm64) YQ_ARCH=arm64 ;; \
-        armhf) YQ_ARCH=arm ;; \
-        i386) YQ_ARCH=386 ;; \
         *) echo "Unsupported yq architecture" >&2; exit 1 ;; \
     esac && \
     curl -fsSL "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_${YQ_ARCH}" -o /usr/local/bin/yq && \
